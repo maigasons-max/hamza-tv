@@ -36,6 +36,7 @@
   var CLE_CODE = "grand-livre-code";
   var CLE_CLIENT = "grand-livre-cle-client";
   var CLE_MAITRE = "AURA-MAITRE-2026";
+  var ESPACE = "AURA-GLOBAL-2026";
   var CLE_CLIENT_DEFAUT = "AURA-2026";
 
   var S = { db: null, code: "", maitre: false, revision: 0, enLigne: false, onglet: "accueil", filtre: "tout", minuteur: null, tirage: null };
@@ -116,7 +117,7 @@
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       clearTimeout(minuteur);
-      if (!r.ok) throw new Error("indisponible");
+      if (!r.ok) { var err = new Error("http_" + r.status); err.status = r.status; throw err; }
       return r.json();
     }).catch(function (e) { clearTimeout(minuteur); throw e; });
   }
@@ -129,7 +130,7 @@
   function envoyer() {
     if (!S.code) return;
     etat("Envoi…", "attente");
-    appeler({ action: "push", code: S.code, payload: JSON.stringify(S.db), revision: S.revision, entreprise: S.db.entreprise.nom })
+    appeler({ action: "push", code: ESPACE, payload: JSON.stringify(S.db), revision: S.revision, entreprise: S.db.entreprise.nom })
       .then(function (r) {
         if (r && r.ok) { S.revision = r.revision; S.enLigne = true; etat("Synchronisé", ""); }
         else { etat("Sur ce téléphone", "hors"); }
@@ -139,7 +140,7 @@
 
   function recevoir() {
     if (!S.code) return Promise.resolve();
-    return appeler({ action: "pull", code: S.code }).then(function (r) {
+    return appeler({ action: "pull", code: ESPACE }).then(function (r) {
       if (r && r.ok && r.payload) {
         if ((r.revision || 0) >= S.revision) {
           try {
@@ -155,7 +156,10 @@
           } catch (e) {}
         }
       }
-    }).catch(function () { etat("Hors ligne", "hors"); });
+    }).catch(function (e) {
+      if (e && e.status === 404) { envoyer(); return; }
+      etat("Hors ligne", "hors");
+    });
   }
 
   function totalCompte(id) {
