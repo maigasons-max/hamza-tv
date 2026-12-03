@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chez Fatou · Ouagadougou</title>
+<meta name="description" content="Pret-a-porter et accessoires, au juste prix">
+<style>
+:root{--accent:#B8863B;--ink:#14110c;--paper:#faf7f1;--line:rgba(20,17,12,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+header{padding:26px 20px 22px;background:var(--ink);color:var(--paper)}
+.marque{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:8px 0 6px;font-weight:600}
+.sous{font-size:14px;opacity:.72;max-width:34ch}
+.ville{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+main{padding:20px 16px 110px}
+.titre{display:flex;align-items:baseline;justify-content:space-between;margin:6px 4px 14px}
+.titre h2{font-family:Georgia,serif;font-size:19px;font-weight:600}
+.titre span{font-size:12px;color:#8a8175}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carte{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.photo{aspect-ratio:1;background:#efe9de;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.corps{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nom{font-size:14px;font-weight:600;line-height:1.25}
+.prix{font-size:15px;font-weight:700;color:var(--accent)}
+.prix small{font-size:11px;font-weight:500;opacity:.7}
+.desc{font-size:12px;color:#7d7468;line-height:1.35}
+.commander{margin-top:8px;border:0;border-radius:9px;padding:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-decoration:none;text-align:center}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+footer .qui{flex:1;font-size:12px;color:#7d7468}
+footer a{background:#25D366;color:#08331a;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:11px}
+.vide{text-align:center;color:#8a8175;font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">Chez Fatou</div>
+  <h1>Pret-a-porter et accessoires, au juste prix</h1>
+  <p class="sous">Commande directe sur WhatsApp, paiement a la livraison a Ouagadougou.</p>
+  <div class="ville">Ouagadougou · Burkina Faso</div>
+</header>
+<main>
+  <div class="titre"><h2>Nos articles</h2><span>6 disponibles</span></div>
+  <div class="grille"><article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=70" alt="Ensemble wax" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Ensemble wax</div>
+    <div class="prix">18 500 <small>FCFA</small></div>
+    <div class="desc">Taille 38 a 44, coupe droite</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Ensemble%20wax%20a%2018%20500%20FCFA">Commander</a>
+  </div>
+</article>
+<article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=70" alt="Robe longue" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Robe longue</div>
+    <div class="prix">24 000 <small>FCFA</small></div>
+    <div class="desc">Tissu leger, doublure coton</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Robe%20longue%20a%2024%20000%20FCFA">Commander</a>
+  </div>
+</article>
+<article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=70" alt="Sac cuir" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Sac cuir</div>
+    <div class="prix">32 000 <small>FCFA</small></div>
+    <div class="desc">Cuir veritable, bandouliere</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Sac%20cuir%20a%2032%20000%20FCFA">Commander</a>
+  </div>
+</article>
+<article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=70" alt="Sandales" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Sandales</div>
+    <div class="prix">12 500 <small>FCFA</small></div>
+    <div class="desc">Du 36 au 42, semelle cousue</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Sandales%20a%2012%20500%20FCFA">Commander</a>
+  </div>
+</article>
+<article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=70" alt="Foulard soie" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Foulard soie</div>
+    <div class="prix">7 500 <small>FCFA</small></div>
+    <div class="desc">Imprime, 90 x 90 cm</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Foulard%20soie%20a%207%20500%20FCFA">Commander</a>
+  </div>
+</article>
+<article class="carte">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=70" alt="Boucles d'oreilles" loading="lazy"></div>
+  <div class="corps">
+    <div class="nom">Boucles d'oreilles</div>
+    <div class="prix">4 500 <small>FCFA</small></div>
+    <div class="desc">Laiton dore, fait main</div>
+    <a class="commander" href="https://wa.me/22675997723?text=Bonjour%20Chez%20Fatou,%20je%20veux%20commander%20:%20Boucles%20d%27oreilles%20a%204%20500%20FCFA">Commander</a>
+  </div>
+</article></div>
+</main>
+<footer>
+  <div class="qui">Une question ? Ecrivez-nous, on repond vite.</div>
+  <a href="https://wa.me/22675997723?text=Bonjour%20Chez Fatou%2C%20je%20viens%20de%20votre%20boutique">Commander</a>
+</footer>
+</body>
+</html>

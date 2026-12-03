@@ -1,0 +1,16 @@
+{
+  "nom": "Chez Fatou",
+  "slug": "demo-chez-fatou",
+  "ville": "Ouagadougou",
+  "whatsapp": "22675997723",
+  "accent": "#B8863B",
+  "baseline": "Pret-a-porter et accessoires, au juste prix",
+  "produits": [
+    {"nom": "Ensemble wax", "prix": 18500, "description": "Taille 38 a 44, coupe droite", "photo": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=70"},
+    {"nom": "Robe longue", "prix": 24000, "description": "Tissu leger, doublure coton", "photo": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=70"},
+    {"nom": "Sac cuir", "prix": 32000, "description": "Cuir veritable, bandouliere", "photo": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=70"},
+    {"nom": "Sandales", "prix": 12500, "description": "Du 36 au 42, semelle cousue", "photo": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=70"},
+    {"nom": "Foulard soie", "prix": 7500, "description": "Imprime, 90 x 90 cm", "photo": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=70"},
+    {"nom": "Boucles d'oreilles", "prix": 4500, "description": "Laiton dore, fait main", "photo": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=70"}
+  ]
+}
