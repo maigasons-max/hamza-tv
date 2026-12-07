@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Attaque des Titans · Le Dernier Assaut</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;width:100%;height:100%;overflow:hidden;font-family:Roboto,sans-serif;color:#fff}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#haut{position:fixed;top:0;left:0;right:0;padding:20px 40px;background:linear-gradient(to bottom,rgba(0,0,0,.9),transparent);opacity:0;transition:opacity .35s;font-size:15px;letter-spacing:.05em}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:22px 40px 26px;background:linear-gradient(to top,rgba(0,0,0,.92),transparent);opacity:0;transition:opacity .35s}
+.on{opacity:1}
+#piste{height:5px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden;margin:10px 0 8px}
+#remp{height:100%;width:0;background:#c0392b;transition:width .2s linear}
+#bas{display:flex;justify-content:space-between;font-size:13px;opacity:.85}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:17px;line-height:1.7;background:#000}
+#msg.off{display:none}
+</style>
+</head>
+<body>
+<video id="v" playsinline preload="auto"></video>
+<div id="haut"><span id="titre">L'Attaque des Titans · Le Dernier Assaut</span></div>
+<div id="msg"><div id="txt">Connexion au lecteur…</div></div>
+<div id="bar">
+  <div id="piste"><div id="remp"></div></div>
+  <div id="bas"><span id="tps">0:00</span><span id="etat"></span><span id="dur">--:--</span></div>
+</div>
+<script src="../assets/hls.min.js"></script>
+<script>
+var PARTIES=[
+ {url:"https://ansembed.net/embed-pp19oielc35i.html",nom:"Partie 1"},
+ {url:"https://ansembed.net/embed-1hyndws46irh.html",nom:"Partie 2"}
+];
+var v=document.getElementById('v'),msg=document.getElementById('msg'),txt=document.getElementById('txt'),
+    bar=document.getElementById('bar'),haut=document.getElementById('haut'),remp=document.getElementById('remp'),
+    tps=document.getElementById('tps'),dur=document.getElementById('dur'),etat=document.getElementById('etat'),
+    hls=null,idx=0,minuteur;
+function fm(s){if(!isFinite(s))return'--:--';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x}
+function reveiller(){bar.classList.add('on');haut.classList.add('on');clearTimeout(minuteur);
+  minuteur=setTimeout(function(){bar.classList.remove('on');haut.classList.remove('on')},4200)}
+function maj(){if(v.duration)remp.style.width=(v.currentTime/v.duration*100)+'%';tps.textContent=fm(v.currentTime);dur.textContent=fm(v.duration)}
+function dire(t){msg.classList.remove('off');txt.innerHTML=t}
+function cache(){msg.classList.add('off')}
+function jouer(i){
+  idx=i;var p=PARTIES[i];
+  etat.textContent=p.nom;dire('Connexion au '+p.nom+'…');
+  fetch(p.url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
+    var m=h.match(/https?:\/\/[^"'\s]+\.m3u8[^"'\s]*/);
+    if(!m) throw new Error('flux introuvable');
+    var src=m[0];
+    if(hls){hls.destroy();hls=null;}
+    if(window.Hls&&Hls.isSupported()){
+      hls=new Hls({maxBufferLength:30,capLevelToPlayerSize:false});
+      hls.loadSource(src);hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});
+      hls.on(Hls.Events.ERROR,function(e,d){
+        if(d.fatal){dire('La lecture a été interrompue.<br><span style="font-size:14px;opacity:.6">'+p.nom+' · '+d.type+'</span><br><br>Appuie sur OK pour réessayer.');
+          msg.dataset.reessai=i;}
+      });
+    }else{
+      v.src=src;v.play().catch(function(){});
+    }
+  }).catch(function(e){
+    dire('Impossible de charger le '+p.nom+'.<br><span style="font-size:14px;opacity:.6">Vérifie la connexion.</span><br><br>Appuie sur OK pour réessayer.');
+    msg.dataset.reessai=i;
+  });
+}
+v.addEventListener('timeupdate',maj);
+v.addEventListener('playing',function(){cache();reveiller()});
+v.addEventListener('ended',function(){
+  if(idx+1<PARTIES.length){jouer(idx+1);}else{dire('Fin du film. Merci d\'avoir regardé.');}
+});
+document.addEventListener('keydown',function(e){
+  var k=e.keyCode;reveiller();
+  if(msg.dataset.reessai!==undefined&&(k===13||k===32)){var i=+msg.dataset.reessai;delete msg.dataset.reessai;jouer(i);return;}
+  if(k===13||k===32||k===179){e.preventDefault();if(v.paused)v.play();else v.pause();}
+  else if(k===37||k===227){e.preventDefault();v.currentTime=Math.max(0,v.currentTime-10);}
+  else if(k===39||k===228){e.preventDefault();v.currentTime=Math.min(v.duration||0,v.currentTime+10);}
+  else if(k===38){e.preventDefault();v.volume=Math.min(1,v.volume+0.1);}
+  else if(k===40){e.preventDefault();v.volume=Math.max(0,v.volume-0.1);}
+  else if(k===8||k===27){e.preventDefault();if(window.NexusQuitter)window.NexusQuitter();else history.back();}
+});
+document.addEventListener('click',function(){reveiller();if(v.paused)v.play();else v.pause();});
+document.addEventListener('mousemove',reveiller);
+jouer(0);
+</script>
+</body>
+</html>
